@@ -1,0 +1,244 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.2.17",
+    "lastTouchedAt": "2026-03-22T15:18:22.967Z"
+  },
+  "wizard": {
+    "lastRunAt": "2026-03-22T15:18:15.750Z",
+    "lastRunVersion": "2026.2.17",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  },
+  "agents": {
+    "defaults": {
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      }
+    },
+    "list": [
+      {
+        "id": "main"
+      },
+      {
+        "id": "ov-orchestrator",
+        "name": "Ocean View Orchestrator",
+        "workspace": "~/.openclaw/workspace-ov-orchestrator",
+        "agentDir": "~/.openclaw/agents/ov-orchestrator/agent",
+        "model": "bedrock/global.anthropic.claude-sonnet-4-6",
+        "groupChat": {
+          "mentionPatterns": [
+            "@orchestrator",
+            "@oceanview",
+            "@ov"
+          ],
+          "historyLimit": 50
+        },
+        "tools": {
+          "allow": [
+            "read",
+            "write",
+            "edit",
+            "exec",
+            "sessions_send",
+            "sessions_list",
+            "sessions_history",
+            "sessions_spawn",
+            "session_status",
+            "subagents"
+          ]
+        }
+      },
+      {
+        "id": "ov-reservations",
+        "name": "Ocean View Reservations",
+        "workspace": "~/.openclaw/workspace-ov-reservations",
+        "agentDir": "~/.openclaw/agents/ov-reservations/agent",
+        "model": "bedrock/global.anthropic.claude-sonnet-4-6",
+        "groupChat": {
+          "mentionPatterns": [
+            "@reservations",
+            "@booking",
+            "@bookings"
+          ],
+          "historyLimit": 50
+        },
+        "tools": {
+          "allow": [
+            "read",
+            "write",
+            "edit",
+            "exec",
+            "session_status"
+          ]
+        }
+      },
+      {
+        "id": "ov-marketing",
+        "name": "Ocean View Marketing",
+        "workspace": "~/.openclaw/workspace-ov-marketing",
+        "agentDir": "~/.openclaw/agents/ov-marketing/agent",
+        "model": "bedrock/global.anthropic.claude-sonnet-4-6",
+        "groupChat": {
+          "mentionPatterns": [
+            "@marketing",
+            "@promo",
+            "@social"
+          ],
+          "historyLimit": 50
+        },
+        "tools": {
+          "allow": [
+            "read",
+            "write",
+            "edit",
+            "exec",
+            "session_status"
+          ]
+        }
+      },
+      {
+        "id": "ov-maintenance",
+        "name": "Ocean View Maintenance",
+        "workspace": "~/.openclaw/workspace-ov-maintenance",
+        "agentDir": "~/.openclaw/agents/ov-maintenance/agent",
+        "model": "bedrock/global.anthropic.claude-sonnet-4-6",
+        "groupChat": {
+          "mentionPatterns": [
+            "@maintenance",
+            "@facilities",
+            "@repair"
+          ],
+          "historyLimit": 50
+        },
+        "tools": {
+          "allow": [
+            "read",
+            "write",
+            "edit",
+            "exec",
+            "session_status"
+          ]
+        }
+      }
+    ]
+  },
+  "tools": {
+    "sessions": {
+      "visibility": "agent"
+    },
+    "agentToAgent": {
+      "enabled": true,
+      "allow": [
+        "ov-orchestrator",
+        "ov-reservations",
+        "ov-marketing",
+        "ov-maintenance"
+      ]
+    }
+  },
+  "bindings": [
+    {
+      "agentId": "ov-orchestrator",
+      "match": {
+        "channel": "whatsapp",
+        "peer": {
+          "kind": "group",
+          "id": "GENERAL_GROUP_JID@g.us"
+        }
+      }
+    },
+    {
+      "agentId": "ov-reservations",
+      "match": {
+        "channel": "whatsapp",
+        "peer": {
+          "kind": "group",
+          "id": "RESERVATIONS_GROUP_JID@g.us"
+        }
+      }
+    },
+    {
+      "agentId": "ov-marketing",
+      "match": {
+        "channel": "whatsapp",
+        "peer": {
+          "kind": "group",
+          "id": "MARKETING_GROUP_JID@g.us"
+        }
+      }
+    },
+    {
+      "agentId": "ov-maintenance",
+      "match": {
+        "channel": "whatsapp",
+        "peer": {
+          "kind": "group",
+          "id": "MAINTENANCE_GROUP_JID@g.us"
+        }
+      }
+    }
+  ],
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto"
+  },
+  "session": {
+    "resetByType": {
+      "group": {
+        "mode": "idle",
+        "idleMinutes": 480
+      }
+    },
+    "agentToAgent": {
+      "maxPingPongTurns": 1
+    }
+  },
+  "channels": {
+    "whatsapp": {
+      "sendReadReceipts": true,
+      "dmPolicy": "disabled",
+      "groupPolicy": "open",
+      "groups": {
+        "GENERAL_GROUP_JID@g.us": {
+          "requireMention": true
+        },
+        "RESERVATIONS_GROUP_JID@g.us": {
+          "requireMention": true
+        },
+        "MARKETING_GROUP_JID@g.us": {
+          "requireMention": true
+        },
+        "MAINTENANCE_GROUP_JID@g.us": {
+          "requireMention": true
+        }
+      },
+      "ackReaction": {
+        "emoji": "\ud83d\udc40",
+        "direct": false,
+        "group": "mentions"
+      },
+      "debounceMs": 0,
+      "accounts": {
+        "agency": {}
+      },
+      "mediaMaxMb": 50
+    }
+  },
+  "gateway": {
+    "mode": "local"
+  },
+  "plugins": {
+    "entries": {
+      "whatsapp": {
+        "enabled": true
+      }
+    }
+  }
+}

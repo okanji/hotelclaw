@@ -1,0 +1,36 @@
+# OpenClaw - Identity & Credentials
+.openclaw/identity/
+.openclaw/credentials/
+.openclaw/devices/
+.openclaw/agents/**/agent/auth.json
+.openclaw/agents/**/agent/auth-profiles.json
+
+# Session data (chat history)
+.openclaw/agents/**/sessions/
+
+# Runtime state
+.openclaw/workspace-state.json
+.openclaw/workspace-ov-*/.openclaw/workspace-state.json
+.openclaw/sandbox/
+
+# Config backups
+.openclaw/openclaw.json.bak
+.openclaw/openclaw.json.bak.*
+
+# Logs
+.openclaw/logs/
+
+# Sub-workspace git repos (each has its own)
+.openclaw/workspace-ov-*/.git/
+
+# Environment-specific
+cacert.pem
+
+# One-time bootstrap (not needed for replication)
+BOOTSTRAP.md
+
+# OS / Editor
+.DS_Store
+*.swp
+*.swo
+*~
